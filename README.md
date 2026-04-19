@@ -1,5 +1,7 @@
 <p align="left">
-  <img src="docs/logo.png" alt="Inforconsult" height="60" align="left" style="margin-right: 20px;" />
+  <a href="https://inforconsult.fr">
+    <img src="docs/logo.png" alt="Inforconsult" height="120" align="left" style="margin-right: 20px;" />
+  </a>
 </p>
 
 # AWS Microservices HA — Enterprise Architecture
