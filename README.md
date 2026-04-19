@@ -1,21 +1,16 @@
-<table border="0"><tr>
-<td valign="bottom" width="140">
-  <a href="https://inforconsult.fr"><img src="docs/logo.png" alt="Inforconsult" height="120"/></a>
-</td>
-<td valign="bottom">
-  <h1>AWS Microservices HA — Enterprise Architecture</h1>
-</td>
-</tr></table>
+<h1 style="border: 0;">
+  <a href="https://inforconsult.fr"><img src="docs/logo.png" alt="Inforconsult" height="120" align="left" hspace="20" style="border: 0;"/></a>
+  AWS Microservices HA — Enterprise Architecture
+</h1>
+<br clear="all"/>
 
-> **Design & Infrastructure-as-Code** pour une plateforme microservices haute disponibilité sur AWS, déployable sur EKS avec Terraform.
-> Projet de démonstration illustrant les patterns d'architecture cloud attendus en environnement entreprise (grands comptes / production critique).
+**Design & Infrastructure-as-Code** pour une plateforme microservices haute disponibilité sur AWS, déployable sur EKS avec Terraform.
+Projet de démonstration illustrant les patterns d'architecture cloud attendus en environnement entreprise (grands comptes / production critique).
 
 [![Terraform](https://img.shields.io/badge/Terraform-%3E%3D1.9-7B42BC?logo=terraform&logoColor=white)](https://www.terraform.io/)
 [![AWS](https://img.shields.io/badge/AWS-eu--west--3-FF9900?logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-1.31-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
----
 
 ## 🎯 Objectif
 
