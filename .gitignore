@@ -1,0 +1,56 @@
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/plan.out
+**/crash.log
+**/crash.*.log
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json
+**/.terraformrc
+**/terraform.rc
+
+# Variables (keep only example.tfvars)
+**/*.tfvars
+**/*.tfvars.json
+!**/example.tfvars
+
+# Secrets / credentials
+.env
+.envrc
+*.pem
+*.key
+*_rsa
+*_ed25519
+.aws/
+kubeconfig*
+*.kubeconfig
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# AI assistants local state
+.claude/
+.claude.json
+.cursor/
+.aider*
+.github/copilot-*
+
+# Logs / temp
+*.log
+tmp/

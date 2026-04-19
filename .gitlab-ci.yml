@@ -1,0 +1,95 @@
+# GitLab CI — validation Terraform sans déploiement
+#
+# Jobs:
+#   - fmt       : vérifie le formatage HCL
+#   - validate  : init offline + terraform validate sur chaque env
+#   - tflint    : lint Terraform + best practices
+#   - tfsec     : analyse sécurité statique
+#   - checkov   : compliance (CIS, AWS Foundational)
+#
+# Aucun `terraform apply` — c'est un repo de démo/portfolio.
+
+stages:
+  - lint
+  - security
+
+variables:
+  TF_VERSION: "1.9.8"
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "0"
+
+default:
+  image:
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint: [""]
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - .terraform-cache/
+
+.rules: &default_rules
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ---------- LINT ----------
+fmt:
+  stage: lint
+  <<: *default_rules
+  script:
+    - terraform fmt -check -recursive -diff
+
+validate:
+  stage: lint
+  <<: *default_rules
+  parallel:
+    matrix:
+      - ENV_PATH:
+          - infra-terraform/modules/network
+          - infra-terraform/modules/security
+          - infra-terraform/modules/eks
+          - infra-terraform/modules/eks-platform
+          - infra-terraform/modules/data-aurora
+          - infra-terraform/modules/data-redis
+          - infra-terraform/modules/edge
+          - infra-terraform/modules/observability
+  script:
+    - cd $ENV_PATH
+    - terraform init -backend=false
+    - terraform validate
+
+tflint:
+  stage: lint
+  <<: *default_rules
+  image:
+    name: ghcr.io/terraform-linters/tflint:latest
+    entrypoint: [""]
+  script:
+    - tflint --init
+    - tflint --recursive --config $CI_PROJECT_DIR/.tflint.hcl
+
+# ---------- SECURITY ----------
+tfsec:
+  stage: security
+  <<: *default_rules
+  image:
+    name: aquasec/tfsec:latest
+    entrypoint: [""]
+  script:
+    - tfsec --soft-fail --format sarif --out tfsec.sarif .
+    - tfsec .
+  artifacts:
+    when: always
+    paths:
+      - tfsec.sarif
+    expire_in: 1 week
+
+checkov:
+  stage: security
+  <<: *default_rules
+  image:
+    name: bridgecrew/checkov:latest
+    entrypoint: [""]
+  script:
+    - checkov -d infra-terraform --framework terraform --soft-fail --quiet
+  allow_failure: true
