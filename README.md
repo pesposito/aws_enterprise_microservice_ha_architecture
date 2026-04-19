@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="docs/logo.png" alt="Inforconsult" height="60" align="left" style="margin-right: 20px;" />
+</p>
+
 # AWS Microservices HA — Enterprise Architecture
 
 > **Design & Infrastructure-as-Code** pour une plateforme microservices haute disponibilité sur AWS, déployable sur EKS avec Terraform.
