@@ -1,8 +1,11 @@
-<a href="https://inforconsult.fr">
-  <img src="docs/logo.png" alt="Inforconsult" height="120" />
-</a>
-
-# AWS Microservices HA — Enterprise Architecture
+<table border="0"><tr>
+<td valign="bottom" width="140">
+  <a href="https://inforconsult.fr"><img src="docs/logo.png" alt="Inforconsult" height="120"/></a>
+</td>
+<td valign="bottom">
+  <h1>AWS Microservices HA — Enterprise Architecture</h1>
+</td>
+</tr></table>
 
 > **Design & Infrastructure-as-Code** pour une plateforme microservices haute disponibilité sur AWS, déployable sur EKS avec Terraform.
 > Projet de démonstration illustrant les patterns d'architecture cloud attendus en environnement entreprise (grands comptes / production critique).
